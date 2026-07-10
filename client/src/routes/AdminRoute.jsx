@@ -1,14 +1,18 @@
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
-function ProtectedRoute({ children }) {
-  const { token } = useAuth();
+function AdminRoute({ children }) {
+  const { user, token } = useAuth();
 
   if (!token) {
     return <Navigate to="/login" replace />;
   }
 
+  if (user?.role !== "admin") {
+    return <Navigate to="/dashboard" replace />;
+  }
+
   return children;
 }
 
-export default ProtectedRoute;
+export default AdminRoute;

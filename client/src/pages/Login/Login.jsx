@@ -28,7 +28,11 @@ function Login() {
 
       alert("Login Successful");
 
-      navigate("/dashboard");
+      if (response.data.user.role === "admin") {
+        navigate("/admin");
+      } else {
+        navigate("/dashboard");
+      }
     } catch (error) {
       alert(error.response?.data?.message || "Login Failed");
     }

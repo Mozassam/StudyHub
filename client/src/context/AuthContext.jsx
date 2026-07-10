@@ -3,21 +3,14 @@ import { createContext, useContext, useEffect, useState } from "react";
 const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [token, setToken] = useState(null);
+  console.log("Direct token:", localStorage.getItem("token"));
+console.log("Direct user:", localStorage.getItem("user"));
+  const [token, setToken] = useState(() => localStorage.getItem("token"));
 
-  useEffect(() => {
-    const savedToken = localStorage.getItem("token");
-    const savedUser = localStorage.getItem("user");
-
-    if (savedToken) {
-      setToken(savedToken);
-    }
-
-    if (savedUser) {
-      setUser(JSON.parse(savedUser));
-    }
-  }, []);
+const [user, setUser] = useState(() => {
+  const savedUser = localStorage.getItem("user");
+  return savedUser ? JSON.parse(savedUser) : null;
+});
 
   const login = (token, user) => {
     localStorage.setItem("token", token);
@@ -34,7 +27,9 @@ export function AuthProvider({ children }) {
     setToken(null);
     setUser(null);
   };
-
+console.log("AuthProvider Render");
+console.log("Token:", token);
+console.log("User:", user);
   return (
     <AuthContext.Provider
       value={{
